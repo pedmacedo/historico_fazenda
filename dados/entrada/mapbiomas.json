@@ -1,0 +1,1112 @@
+{
+ "colecao": "MapBiomas Coleção 11",
+ "gerado_em": "2026-12-04",
+ "cobertura": {
+  "1985": [
+   {
+    "classe": 15,
+    "area_ha": 383.0
+   },
+   {
+    "classe": 3,
+    "area_ha": 84.9
+   },
+   {
+    "classe": 4,
+    "area_ha": 46.02
+   },
+   {
+    "classe": 21,
+    "area_ha": 11.99
+   }
+  ],
+  "1986": [
+   {
+    "classe": 15,
+    "area_ha": 388.04
+   },
+   {
+    "classe": 3,
+    "area_ha": 78.11
+   },
+   {
+    "classe": 4,
+    "area_ha": 45.93
+   },
+   {
+    "classe": 21,
+    "area_ha": 13.82
+   }
+  ],
+  "1987": [
+   {
+    "classe": 15,
+    "area_ha": 396.77
+   },
+   {
+    "classe": 3,
+    "area_ha": 71.34
+   },
+   {
+    "classe": 4,
+    "area_ha": 43.67
+   },
+   {
+    "classe": 21,
+    "area_ha": 14.12
+   }
+  ],
+  "1988": [
+   {
+    "classe": 15,
+    "area_ha": 404.06
+   },
+   {
+    "classe": 3,
+    "area_ha": 69.88
+   },
+   {
+    "classe": 4,
+    "area_ha": 36.91
+   },
+   {
+    "classe": 21,
+    "area_ha": 15.05
+   }
+  ],
+  "1989": [
+   {
+    "classe": 15,
+    "area_ha": 408.87
+   },
+   {
+    "classe": 3,
+    "area_ha": 69.6
+   },
+   {
+    "classe": 4,
+    "area_ha": 36.95
+   },
+   {
+    "classe": 21,
+    "area_ha": 10.48
+   }
+  ],
+  "1990": [
+   {
+    "classe": 15,
+    "area_ha": 415.95
+   },
+   {
+    "classe": 3,
+    "area_ha": 66.05
+   },
+   {
+    "classe": 4,
+    "area_ha": 30.34
+   },
+   {
+    "classe": 21,
+    "area_ha": 13.56
+   }
+  ],
+  "1991": [
+   {
+    "classe": 15,
+    "area_ha": 418.72
+   },
+   {
+    "classe": 3,
+    "area_ha": 66.14
+   },
+   {
+    "classe": 4,
+    "area_ha": 29.91
+   },
+   {
+    "classe": 21,
+    "area_ha": 11.13
+   }
+  ],
+  "1992": [
+   {
+    "classe": 15,
+    "area_ha": 426.03
+   },
+   {
+    "classe": 3,
+    "area_ha": 56.11
+   },
+   {
+    "classe": 4,
+    "area_ha": 28.76
+   },
+   {
+    "classe": 21,
+    "area_ha": 15.0
+   }
+  ],
+  "1993": [
+   {
+    "classe": 15,
+    "area_ha": 421.28
+   },
+   {
+    "classe": 3,
+    "area_ha": 56.88
+   },
+   {
+    "classe": 4,
+    "area_ha": 33.23
+   },
+   {
+    "classe": 21,
+    "area_ha": 14.51
+   }
+  ],
+  "1994": [
+   {
+    "classe": 15,
+    "area_ha": 418.1
+   },
+   {
+    "classe": 3,
+    "area_ha": 58.93
+   },
+   {
+    "classe": 4,
+    "area_ha": 33.49
+   },
+   {
+    "classe": 21,
+    "area_ha": 15.38
+   }
+  ],
+  "1995": [
+   {
+    "classe": 15,
+    "area_ha": 412.09
+   },
+   {
+    "classe": 3,
+    "area_ha": 60.83
+   },
+   {
+    "classe": 4,
+    "area_ha": 33.56
+   },
+   {
+    "classe": 21,
+    "area_ha": 19.42
+   }
+  ],
+  "1996": [
+   {
+    "classe": 15,
+    "area_ha": 406.68
+   },
+   {
+    "classe": 3,
+    "area_ha": 70.19
+   },
+   {
+    "classe": 4,
+    "area_ha": 32.88
+   },
+   {
+    "classe": 21,
+    "area_ha": 16.15
+   }
+  ],
+  "1997": [
+   {
+    "classe": 15,
+    "area_ha": 404.0
+   },
+   {
+    "classe": 3,
+    "area_ha": 71.84
+   },
+   {
+    "classe": 4,
+    "area_ha": 35.21
+   },
+   {
+    "classe": 21,
+    "area_ha": 14.85
+   }
+  ],
+  "1998": [
+   {
+    "classe": 15,
+    "area_ha": 402.64
+   },
+   {
+    "classe": 3,
+    "area_ha": 73.72
+   },
+   {
+    "classe": 4,
+    "area_ha": 34.6
+   },
+   {
+    "classe": 21,
+    "area_ha": 14.93
+   }
+  ],
+  "1999": [
+   {
+    "classe": 15,
+    "area_ha": 399.89
+   },
+   {
+    "classe": 3,
+    "area_ha": 72.69
+   },
+   {
+    "classe": 4,
+    "area_ha": 36.75
+   },
+   {
+    "classe": 21,
+    "area_ha": 16.57
+   }
+  ],
+  "2000": [
+   {
+    "classe": 15,
+    "area_ha": 400.15
+   },
+   {
+    "classe": 3,
+    "area_ha": 74.67
+   },
+   {
+    "classe": 4,
+    "area_ha": 34.69
+   },
+   {
+    "classe": 21,
+    "area_ha": 14.93
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.46
+   }
+  ],
+  "2001": [
+   {
+    "classe": 15,
+    "area_ha": 399.88
+   },
+   {
+    "classe": 3,
+    "area_ha": 76.81
+   },
+   {
+    "classe": 4,
+    "area_ha": 38.48
+   },
+   {
+    "classe": 21,
+    "area_ha": 9.18
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.55
+   }
+  ],
+  "2002": [
+   {
+    "classe": 15,
+    "area_ha": 398.99
+   },
+   {
+    "classe": 3,
+    "area_ha": 78.95
+   },
+   {
+    "classe": 4,
+    "area_ha": 36.71
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.67
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.58
+   }
+  ],
+  "2003": [
+   {
+    "classe": 15,
+    "area_ha": 403.54
+   },
+   {
+    "classe": 3,
+    "area_ha": 80.43
+   },
+   {
+    "classe": 4,
+    "area_ha": 30.68
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.85
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.41
+   }
+  ],
+  "2004": [
+   {
+    "classe": 15,
+    "area_ha": 403.19
+   },
+   {
+    "classe": 3,
+    "area_ha": 82.32
+   },
+   {
+    "classe": 4,
+    "area_ha": 29.65
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.33
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.41
+   }
+  ],
+  "2005": [
+   {
+    "classe": 15,
+    "area_ha": 403.62
+   },
+   {
+    "classe": 3,
+    "area_ha": 81.89
+   },
+   {
+    "classe": 4,
+    "area_ha": 30.51
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.42
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.46
+   }
+  ],
+  "2006": [
+   {
+    "classe": 15,
+    "area_ha": 400.88
+   },
+   {
+    "classe": 3,
+    "area_ha": 82.74
+   },
+   {
+    "classe": 4,
+    "area_ha": 31.02
+   },
+   {
+    "classe": 21,
+    "area_ha": 7.65
+   },
+   {
+    "classe": 41,
+    "area_ha": 2.15
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.46
+   }
+  ],
+  "2007": [
+   {
+    "classe": 15,
+    "area_ha": 396.84
+   },
+   {
+    "classe": 3,
+    "area_ha": 83.18
+   },
+   {
+    "classe": 4,
+    "area_ha": 34.63
+   },
+   {
+    "classe": 21,
+    "area_ha": 6.19
+   },
+   {
+    "classe": 41,
+    "area_ha": 3.44
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.63
+   }
+  ],
+  "2008": [
+   {
+    "classe": 15,
+    "area_ha": 393.57
+   },
+   {
+    "classe": 3,
+    "area_ha": 84.46
+   },
+   {
+    "classe": 4,
+    "area_ha": 36.35
+   },
+   {
+    "classe": 21,
+    "area_ha": 6.1
+   },
+   {
+    "classe": 41,
+    "area_ha": 3.44
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.98
+   }
+  ],
+  "2009": [
+   {
+    "classe": 15,
+    "area_ha": 394.34
+   },
+   {
+    "classe": 3,
+    "area_ha": 84.62
+   },
+   {
+    "classe": 4,
+    "area_ha": 36.37
+   },
+   {
+    "classe": 21,
+    "area_ha": 5.5
+   },
+   {
+    "classe": 41,
+    "area_ha": 3.09
+   },
+   {
+    "classe": 11,
+    "area_ha": 1.98
+   }
+  ],
+  "2010": [
+   {
+    "classe": 15,
+    "area_ha": 388.58
+   },
+   {
+    "classe": 3,
+    "area_ha": 85.65
+   },
+   {
+    "classe": 4,
+    "area_ha": 30.36
+   },
+   {
+    "classe": 21,
+    "area_ha": 9.88
+   },
+   {
+    "classe": 41,
+    "area_ha": 9.11
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.32
+   }
+  ],
+  "2011": [
+   {
+    "classe": 15,
+    "area_ha": 386.74
+   },
+   {
+    "classe": 3,
+    "area_ha": 86.37
+   },
+   {
+    "classe": 4,
+    "area_ha": 31.22
+   },
+   {
+    "classe": 21,
+    "area_ha": 9.97
+   },
+   {
+    "classe": 41,
+    "area_ha": 9.28
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.32
+   }
+  ],
+  "2012": [
+   {
+    "classe": 15,
+    "area_ha": 389.9
+   },
+   {
+    "classe": 3,
+    "area_ha": 88.35
+   },
+   {
+    "classe": 4,
+    "area_ha": 32.02
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.33
+   },
+   {
+    "classe": 41,
+    "area_ha": 3.69
+   },
+   {
+    "classe": 11,
+    "area_ha": 3.61
+   }
+  ],
+  "2013": [
+   {
+    "classe": 15,
+    "area_ha": 387.35
+   },
+   {
+    "classe": 3,
+    "area_ha": 88.52
+   },
+   {
+    "classe": 4,
+    "area_ha": 34.39
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.51
+   },
+   {
+    "classe": 41,
+    "area_ha": 3.69
+   },
+   {
+    "classe": 11,
+    "area_ha": 3.44
+   }
+  ],
+  "2014": [
+   {
+    "classe": 15,
+    "area_ha": 381.94
+   },
+   {
+    "classe": 3,
+    "area_ha": 89.12
+   },
+   {
+    "classe": 4,
+    "area_ha": 35.93
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.33
+   },
+   {
+    "classe": 41,
+    "area_ha": 7.13
+   },
+   {
+    "classe": 11,
+    "area_ha": 3.44
+   }
+  ],
+  "2015": [
+   {
+    "classe": 15,
+    "area_ha": 380.72
+   },
+   {
+    "classe": 3,
+    "area_ha": 90.84
+   },
+   {
+    "classe": 4,
+    "area_ha": 32.14
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.45
+   },
+   {
+    "classe": 41,
+    "area_ha": 6.62
+   },
+   {
+    "classe": 39,
+    "area_ha": 4.04
+   },
+   {
+    "classe": 11,
+    "area_ha": 3.09
+   }
+  ],
+  "2016": [
+   {
+    "classe": 15,
+    "area_ha": 382.18
+   },
+   {
+    "classe": 3,
+    "area_ha": 90.67
+   },
+   {
+    "classe": 4,
+    "area_ha": 30.59
+   },
+   {
+    "classe": 41,
+    "area_ha": 11.17
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.28
+   },
+   {
+    "classe": 11,
+    "area_ha": 3.01
+   }
+  ],
+  "2017": [
+   {
+    "classe": 15,
+    "area_ha": 384.82
+   },
+   {
+    "classe": 3,
+    "area_ha": 90.5
+   },
+   {
+    "classe": 4,
+    "area_ha": 28.53
+   },
+   {
+    "classe": 41,
+    "area_ha": 11.17
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.31
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.58
+   }
+  ],
+  "2018": [
+   {
+    "classe": 15,
+    "area_ha": 322.87
+   },
+   {
+    "classe": 3,
+    "area_ha": 92.04
+   },
+   {
+    "classe": 39,
+    "area_ha": 64.67
+   },
+   {
+    "classe": 4,
+    "area_ha": 26.47
+   },
+   {
+    "classe": 21,
+    "area_ha": 10.74
+   },
+   {
+    "classe": 41,
+    "area_ha": 6.53
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.58
+   }
+  ],
+  "2019": [
+   {
+    "classe": 15,
+    "area_ha": 271.08
+   },
+   {
+    "classe": 39,
+    "area_ha": 121.71
+   },
+   {
+    "classe": 3,
+    "area_ha": 91.87
+   },
+   {
+    "classe": 4,
+    "area_ha": 26.38
+   },
+   {
+    "classe": 21,
+    "area_ha": 11.17
+   },
+   {
+    "classe": 11,
+    "area_ha": 2.58
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ],
+  "2020": [
+   {
+    "classe": 15,
+    "area_ha": 236.99
+   },
+   {
+    "classe": 39,
+    "area_ha": 157.26
+   },
+   {
+    "classe": 3,
+    "area_ha": 91.87
+   },
+   {
+    "classe": 4,
+    "area_ha": 25.01
+   },
+   {
+    "classe": 21,
+    "area_ha": 9.71
+   },
+   {
+    "classe": 11,
+    "area_ha": 3.95
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ],
+  "2021": [
+   {
+    "classe": 15,
+    "area_ha": 231.66
+   },
+   {
+    "classe": 39,
+    "area_ha": 158.22
+   },
+   {
+    "classe": 3,
+    "area_ha": 91.79
+   },
+   {
+    "classe": 4,
+    "area_ha": 25.95
+   },
+   {
+    "classe": 21,
+    "area_ha": 9.43
+   },
+   {
+    "classe": 11,
+    "area_ha": 4.04
+   },
+   {
+    "classe": 25,
+    "area_ha": 3.69
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ],
+  "2022": [
+   {
+    "classe": 15,
+    "area_ha": 225.19
+   },
+   {
+    "classe": 39,
+    "area_ha": 164.06
+   },
+   {
+    "classe": 3,
+    "area_ha": 93.51
+   },
+   {
+    "classe": 4,
+    "area_ha": 24.56
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.71
+   },
+   {
+    "classe": 11,
+    "area_ha": 4.38
+   },
+   {
+    "classe": 25,
+    "area_ha": 4.38
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ],
+  "2023": [
+   {
+    "classe": 15,
+    "area_ha": 226.74
+   },
+   {
+    "classe": 39,
+    "area_ha": 162.08
+   },
+   {
+    "classe": 3,
+    "area_ha": 93.59
+   },
+   {
+    "classe": 4,
+    "area_ha": 25.67
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.11
+   },
+   {
+    "classe": 11,
+    "area_ha": 4.3
+   },
+   {
+    "classe": 25,
+    "area_ha": 4.3
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ],
+  "2024": [
+   {
+    "classe": 15,
+    "area_ha": 234.67
+   },
+   {
+    "classe": 39,
+    "area_ha": 158.48
+   },
+   {
+    "classe": 3,
+    "area_ha": 95.14
+   },
+   {
+    "classe": 4,
+    "area_ha": 24.62
+   },
+   {
+    "classe": 21,
+    "area_ha": 4.84
+   },
+   {
+    "classe": 11,
+    "area_ha": 4.38
+   },
+   {
+    "classe": 25,
+    "area_ha": 2.66
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ],
+  "2025": [
+   {
+    "classe": 15,
+    "area_ha": 236.21
+   },
+   {
+    "classe": 39,
+    "area_ha": 161.31
+   },
+   {
+    "classe": 3,
+    "area_ha": 94.53
+   },
+   {
+    "classe": 4,
+    "area_ha": 20.06
+   },
+   {
+    "classe": 21,
+    "area_ha": 8.45
+   },
+   {
+    "classe": 11,
+    "area_ha": 4.21
+   },
+   {
+    "classe": 41,
+    "area_ha": 1.12
+   }
+  ]
+ },
+ "vigor": {
+  "2000": {
+   "baixo": 104.0,
+   "medio": 196.66,
+   "alto": 99.48
+  },
+  "2001": {
+   "baixo": 104.0,
+   "medio": 195.88,
+   "alto": 100.0
+  },
+  "2002": {
+   "baixo": 143.98,
+   "medio": 177.6,
+   "alto": 77.4
+  },
+  "2003": {
+   "baixo": 129.7,
+   "medio": 188.18,
+   "alto": 85.65
+  },
+  "2004": {
+   "baixo": 143.98,
+   "medio": 173.74,
+   "alto": 85.47
+  },
+  "2005": {
+   "baixo": 50.54,
+   "medio": 247.75,
+   "alto": 105.33
+  },
+  "2006": {
+   "baixo": 50.2,
+   "medio": 238.48,
+   "alto": 112.19
+  },
+  "2007": {
+   "baixo": 64.03,
+   "medio": 233.32,
+   "alto": 99.48
+  },
+  "2008": {
+   "baixo": 92.77,
+   "medio": 202.43,
+   "alto": 98.37
+  },
+  "2009": {
+   "baixo": 70.07,
+   "medio": 220.23,
+   "alto": 104.04
+  },
+  "2010": {
+   "baixo": 111.37,
+   "medio": 153.75,
+   "alto": 123.46
+  },
+  "2011": {
+   "baixo": 107.17,
+   "medio": 149.71,
+   "alto": 129.86
+  },
+  "2012": {
+   "baixo": 70.85,
+   "medio": 193.73,
+   "alto": 125.31
+  },
+  "2013": {
+   "baixo": 48.17,
+   "medio": 216.95,
+   "alto": 122.23
+  },
+  "2014": {
+   "baixo": 141.19,
+   "medio": 131.32,
+   "alto": 109.43
+  },
+  "2015": {
+   "baixo": 140.68,
+   "medio": 138.34,
+   "alto": 101.7
+  },
+  "2016": {
+   "baixo": 140.17,
+   "medio": 140.06,
+   "alto": 101.96
+  },
+  "2017": {
+   "baixo": 124.09,
+   "medio": 156.11,
+   "alto": 104.62
+  },
+  "2018": {
+   "baixo": 80.26,
+   "medio": 129.78,
+   "alto": 112.83
+  },
+  "2019": {
+   "baixo": 28.32,
+   "medio": 122.22,
+   "alto": 120.54
+  },
+  "2020": {
+   "baixo": 31.07,
+   "medio": 87.84,
+   "alto": 118.08
+  },
+  "2021": {
+   "baixo": 32.46,
+   "medio": 74.77,
+   "alto": 124.43
+  },
+  "2022": {
+   "baixo": 26.77,
+   "medio": 73.39,
+   "alto": 125.03
+  },
+  "2023": {
+   "baixo": 29.11,
+   "medio": 76.66,
+   "alto": 120.97
+  },
+  "2024": {
+   "baixo": 35.12,
+   "medio": 81.53,
+   "alto": 118.01
+  },
+  "2025": {
+   "baixo": 34.87,
+   "medio": 84.19,
+   "alto": 117.15
+  }
+ }
+}
