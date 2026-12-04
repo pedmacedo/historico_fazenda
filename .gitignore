@@ -1,0 +1,24 @@
+# Nunca versionar: documentos pessoais (recibo do CAR, CPF etc.)
+dados/entrada/privado/
+# Cache do pipeline (rasters grandes)
+dados/cache/
+# Saídas pesadas (álbum em PDF e vídeo): publicar como release se quiser
+saidas/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Site
+site/node_modules/
+site/dist/
+
+# Configurações locais
+.claude/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+desktop.ini

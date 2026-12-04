@@ -1,0 +1,11 @@
+pystac-client>=0.8
+planetary-computer>=1.0
+rasterio==1.4.3
+pyproj>=3.6
+shapely>=2.0
+numpy>=1.26
+pyyaml>=6.0
+pillow>=10.0
+requests>=2.31
+imageio-ffmpeg>=0.5
+pytest>=8.0

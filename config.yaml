@@ -1,0 +1,80 @@
+# Configuração do projeto "A fazenda vista do espaço".
+# Tudo o que muda o resultado do pipeline fica aqui.
+
+fazenda:
+  nome: "Fazenda Camponesa"               # como está no recibo do CAR
+  titulo_site: "Histórico da Fazenda Camponesa"
+  municipio: "Piranhas"
+  uf: "GO"
+  area_declarada_ha: 525.6030             # área do imóvel no recibo do CAR
+  arquivo_car: "dados/entrada/car/Imovel.kml"
+
+area_interesse:
+  margem_m: 300                           # margem em volta do perímetro
+  epsg: auto                              # auto = zona UTM SIRGAS 2000 pelo centróide
+
+sentinel2:
+  colecao: "sentinel-2-l2a"
+  inicio: "2017-01"                       # primeiro mês da série mensal
+  max_nuvem_cena_pct: 90                  # descarta cenas quase todas nubladas (valor da cena inteira)
+  scl_validos: [4, 5, 6]                  # vegetação, solo exposto, água
+  scl_extras: []                          # 2 (sombra escura) e 7 (não classificado): avaliados e deixados de fora
+  min_valido_pct: 40                      # abaixo disso o mês fica "sem dados"
+  imagem_recente_meses: 8                 # quantos meses olhar para trás para achar a imagem limpa mais recente
+  imagem_recente_min_valido_pct: 98
+
+landsat:
+  colecao: "landsat-c2-l2"
+  inicio: 1985
+  meses: [6, 7, 8]                        # junho a agosto: menos nuvem
+  meses_ampliados: [5, 6, 7, 8, 9]        # usado só se junho-agosto não tiver imagem boa
+  max_nuvem_cena_pct: 80
+  min_valido_pct: 70
+  esticamento_min: 0.0                    # reflectância mostrada como preto (igual em todos os anos)
+  esticamento_max: 0.16                   # reflectância mostrada como branco
+  gama: 1.25
+
+sentinel1:
+  colecao: "sentinel-1-rtc"
+  inicio: "2015-01"
+  # Água aberta (represa, lagoa): VV escuro em qualquer lugar.
+  limiar_db: -18.0                        # ponto de partida; refinado por Otsu
+  limiar_min_db: -22.0
+  limiar_max_db: -15.0
+  usar_otsu: true
+  # Alagamento na baixada: o capim e o solo encharcado não ficam tão escuros quanto a água aberta,
+  # então a baixada é comparada com ela mesma e com a parte alta da fazenda na mesma data.
+  baixada_ate_m: 8.0                      # baixada = até X m acima do ponto mais baixo da fazenda (modelo de elevação)
+  queda_pixel_db: 3.0                     # mais escuro que o normal do próprio pixel nos meses de cheia
+  queda_parte_alta_db: 3.0                # mais escuro que a parte alta da fazenda na mesma passagem
+  teto_db: -12.0                          # e abaixo deste valor
+  meses_cheia: [11, 12, 1, 2, 3, 4]       # novembro a abril (cheias marcantes no período das chuvas em Goiás)
+  evento_min_area_pct: 2.0                # % da fazenda alagada (fora da água permanente) para contar como cheia
+  classes:                                # fração das passagens em que o pixel aparece como água
+    as_vezes: 0.05                        # nos meses de cheia: a partir disso, "alaga às vezes"
+    sempre: 0.30                          # nos meses de cheia: a partir disso, "alaga quase sempre"
+    permanente: 0.50                      # nos meses secos (água aberta): a partir disso, "água o ano todo"
+
+relevo:
+  colecao: "cop-dem-glo-30"
+
+chuva:
+  fonte: "CHIRPS v3"
+  url_modelo: "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/cogs/chirps-v3.0.{ano}.{mes:02d}.cog"
+  inicio: "2015-01"
+
+mapbiomas:
+  # A Coleção 11 só é distribuída pelo Google Earth Engine (precisa de conta Google).
+  # O notebook notebooks/mapbiomas_colab.ipynb gera dados/entrada/mapbiomas.json.
+  cobertura: "projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3"
+  vigor: "projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_pasture_vigor_v1"
+  arquivo: "dados/entrada/mapbiomas.json"
+
+stac:
+  planetary_computer: "https://planetarycomputer.microsoft.com/api/stac/v1"
+  earth_search: "https://earth-search.aws.element84.com/v1"
+  processos: 8                            # leituras em paralelo
+
+site:
+  base: "/historico_fazenda/"
+  saida: "site/public/dados"
