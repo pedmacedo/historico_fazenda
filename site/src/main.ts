@@ -26,7 +26,9 @@ async function iniciar() {
   function carregarSecao(secao: HTMLElement) {
     if (!pendentes.delete(secao)) return;
     const nome = secao.dataset.secao!;
-    SECOES[nome]()
+    // No 4G um arquivo pode falhar de vez em quando: tenta de novo antes de desistir.
+    const importar = () => SECOES[nome]().catch(() => new Promise((ok) => setTimeout(ok, 2500)).then(() => SECOES[nome]()));
+    importar()
       .then((mod) => mod.montar(secao, man, perimetro))
       .then(() => secao.querySelector(".carregando")?.remove())
       .catch((erro) => {
