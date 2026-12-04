@@ -1,0 +1,86 @@
+/* Álbum para imprimir: folhas A3 deitadas (420 × 297 mm), fundo claro. */
+@page { size: 420mm 297mm; margin: 0; }
+:root {
+  --papel: #fbf8f1;
+  --tinta: #1d1f1a;
+  --tinta-2: #55584f;
+  --linha: #d9d3c4;
+  --destaque: #b8860b;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: #6b6b66; color: var(--tinta); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+.aviso-tela { background: #222; color: #eee; padding: 0.8rem 1.2rem; font-size: 16px; }
+.aviso-tela a { color: #ffd21f; }
+.carregando-album { color: #fff; padding: 2rem; font-size: 20px; }
+@media print { .aviso-tela { display: none; } html, body { background: var(--papel); } }
+
+.folha {
+  width: 420mm; height: 297mm; margin: 10mm auto; padding: 16mm 18mm 14mm; background: var(--papel);
+  position: relative; overflow: hidden; page-break-after: always; break-after: page;
+  display: flex; flex-direction: column; gap: 6mm;
+}
+@media print { .folha { margin: 0; box-shadow: none; } }
+.folha:last-child { page-break-after: auto; break-after: auto; }
+.folha h1 { font-size: 30mm; line-height: 1; margin: 0 0 4mm; letter-spacing: -0.02em; }
+.folha h2 { font-size: 13mm; line-height: 1.05; margin: 0; letter-spacing: -0.01em; }
+.folha h3 { font-size: 6.5mm; margin: 0 0 2mm; }
+.folha p { font-size: 5mm; line-height: 1.4; margin: 0 0 3mm; }
+.folha .pequeno { font-size: 3.6mm; color: var(--tinta-2); }
+.folha .sobre { color: var(--destaque); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-size: 4.5mm; margin-bottom: 2mm; }
+.rodape-folha { position: absolute; left: 18mm; right: 18mm; bottom: 7mm; display: flex; justify-content: space-between;
+  font-size: 3.3mm; color: var(--tinta-2); border-top: 0.3mm solid var(--linha); padding-top: 2mm; }
+
+/* Capa */
+.capa-album { flex-direction: row; gap: 14mm; align-items: center; }
+.capa-album .imagem { height: 100%; flex: none; }
+.capa-album .imagem .quadro { height: 262mm; width: auto !important; max-width: none !important; }
+.capa-album .numeros { display: flex; gap: 14mm; margin: 8mm 0; }
+.capa-album .numeros strong { display: block; font-size: 16mm; line-height: 1.05; }
+.capa-album .numeros span { font-size: 5mm; color: var(--tinta-2); }
+
+/* Quadro (mesmo componente do site) */
+.quadro { position: relative; border-radius: 3mm; overflow: hidden; background: #222; }
+.quadro > img, .quadro > .camada { position: absolute; inset: 0; width: 100%; height: 100%; }
+.quadro > .camada-escura { filter: brightness(0.6) saturate(0.6); }
+.quadro svg.contorno { position: absolute; inset: 0; width: 100%; height: 100%; }
+.quadro svg.contorno path { fill: none; stroke: #ffd21f; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.quadro .selo { position: absolute; left: 2mm; bottom: 2mm; background: rgba(15,15,12,0.8); color: #fff; padding: 0.5mm 2.5mm;
+  border-radius: 1.5mm; font-weight: 800; font-size: 6mm; }
+.quadro .selo small { display: block; font-size: 2.8mm; font-weight: 600; color: #ddd; }
+.quadro .sem-dados { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; font-weight: 700;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,0.6) 0 6px, rgba(70,70,70,0.6) 6px 12px); font-size: 4mm; }
+.quadro .norte { position: absolute; right: 2mm; top: 2mm; background: rgba(15,15,12,0.7); color: #fff; width: 7mm; height: 7mm;
+  border-radius: 50%; display: grid; place-items: center; font-size: 2.8mm; font-weight: 800; }
+.quadro .escala { position: absolute; right: 2mm; bottom: 2mm; background: rgba(15,15,12,0.7); color: #fff; font-size: 2.6mm; padding: 0.3mm 1.5mm; border-radius: 1mm; }
+.quadro .escala i { display: block; height: 0.8mm; background: #fff; margin-top: 0.4mm; }
+
+/* Grades de imagens */
+.grade-anos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm; flex: 1; align-content: start; }
+.grade-anos .quadro { width: 100%; }
+.grade-meses { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4mm 5mm; }
+.grade-meses figure { margin: 0; }
+.grade-meses figcaption { font-size: 3.6mm; margin-top: 1mm; color: var(--tinta-2); }
+.grade-meses figcaption strong { color: var(--tinta); font-size: 4.2mm; }
+
+.duas-colunas { display: grid; grid-template-columns: auto 1fr; gap: 12mm; flex: 1; min-height: 0; }
+.duas-colunas .quadro { height: 200mm; width: auto !important; max-width: none !important; }
+.grafico-album { position: relative; width: 100%; height: 75mm; }
+.grafico-album.alto { height: 95mm; }
+
+.legenda-vigor { margin: 2mm 0; }
+.legenda-vigor .rampa { height: 5mm; border-radius: 1.5mm; }
+.legenda-vigor .palavras { display: grid; grid-template-columns: repeat(4, 1fr); font-weight: 700; font-size: 3.8mm; margin-top: 1mm; }
+.legenda-vigor .palavras span:nth-child(2), .legenda-vigor .palavras span:nth-child(3) { text-align: center; }
+.legenda-vigor .palavras span:last-child { text-align: right; }
+.legenda-vigor .numeros-rampa { display: flex; justify-content: space-between; color: var(--tinta-2); font-size: 3mm; }
+
+.lista { font-size: 4.4mm; line-height: 1.5; padding-left: 6mm; margin: 0; }
+.lista li { margin-bottom: 1.2mm; }
+.tabela-album { border-collapse: collapse; width: 100%; font-size: 3.8mm; }
+.tabela-album th, .tabela-album td { text-align: left; border-bottom: 0.3mm solid var(--linha); padding: 1.5mm 2mm; vertical-align: top; }
+.legenda-classes { list-style: none; padding: 0; margin: 2mm 0; }
+.legenda-classes li { display: flex; align-items: center; gap: 3mm; font-size: 4.4mm; margin-bottom: 1.5mm; }
+.legenda-classes .cor { width: 6mm; height: 6mm; border-radius: 1mm; border: 0.3mm solid #999; }
+.relevo-imagem { width: 100%; height: 190mm; object-fit: contain; background: #1b1e17; border-radius: 3mm; }
+.caixa-relevo-album { position: absolute; left: -9999px; top: 0; width: 1400px; height: 900px; }
