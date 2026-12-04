@@ -86,7 +86,7 @@ export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Peri
   // ---------- Gráfico: verde na seca, ano a ano ----------
   const caixaGrafico = el("div", { class: "cartao" },
     el("h3", {}, "O verde da fazenda na seca, ano a ano"),
-    el("p", { class: "nota" }, "Vigor médio dos pastos de junho a agosto. Toque num ano para ver a imagem."));
+    el("p", { class: "nota" }, "Vigor médio da área toda da fazenda (pasto, lavoura e mata) de junho a agosto. Toque num ano para ver a imagem."));
   const canvas = el("canvas", { role: "img", "aria-label": "Gráfico do vigor médio da fazenda de junho a agosto, de 1985 até hoje" });
   caixaGrafico.append(el("div", { class: "grafico" }, canvas),
     el("p", { class: "fonte" }, `Fonte: ${hist.fonte}. Mosaico de junho a agosto de cada ano.`));
