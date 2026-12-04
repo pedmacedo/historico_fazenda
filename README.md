@@ -30,7 +30,7 @@ site/                       site estático (Vite + TypeScript, MapLibre, Chart.j
 site/public/dados/          saídas leves do pipeline usadas pelo site
 saidas/                     album.pdf e timelapse.mp4 (não versionados)
 tests/                      testes (pytest) das partes puras
-.github/workflows/          publicação do site e atualização mensal
+.github/workflows/          publicação do site e atualização sob demanda
 ```
 
 ## Como rodar o pipeline
@@ -65,9 +65,12 @@ npm run preview    # serve o site/dist em http://localhost:4173/historico_fazend
 
 ## Como atualizar
 
-- **Automático:** o workflow **Atualizar dados** roda todo dia 6, refaz o que falta, guarda `site/public/dados` e publica o site.
-  Também dá para rodar à mão em *Actions → Atualizar dados → Run workflow* (com "refazer a partir do mês", se quiser).
-- **À mão:** rode o pipeline (até `exportar_site`), faça commit de `site/public/dados` e envie; o workflow **Publicar site** publica.
+Os dados NÃO se atualizam sozinhos: o site fica como foi entregue (dados até novembro de 2026) até alguém pedir.
+
+- **Pelo GitHub (sem instalar nada):** *Actions → Atualizar dados → Run workflow* (com "refazer a partir do mês", se quiser).
+  Ele refaz o que falta, guarda `site/public/dados` e publica o site.
+- **No computador:** rode o pipeline (até `exportar_site`), faça commit de `site/public/dados` e envie; o workflow
+  **Publicar site** publica.
 
 ## Álbum (PDF A3) e vídeo
 

@@ -1,10 +1,9 @@
-# Atualização automática (Fase 6): todo mês roda o pipeline, guarda só as saídas leves do site
-# (site/public/dados) e publica o site de novo. Também pode ser disparado à mão.
+# Atualização dos dados SOB DEMANDA: só roda quando alguém clica em "Run workflow"
+# (Actions → Atualizar dados). Não há agendamento automático. Roda o pipeline, guarda só as
+# saídas leves do site (site/public/dados) e publica o site de novo.
 name: Atualizar dados
 
 on:
-  schedule:
-    - cron: "0 9 6 * *"   # dia 6 de cada mês, 6h de Brasília
   workflow_dispatch:
     inputs:
       desde:
