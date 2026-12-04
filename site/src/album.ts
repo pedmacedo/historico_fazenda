@@ -3,11 +3,12 @@
 // O script scripts/album.mjs abre esta página, espera window.__albumPronto e gera o PDF.
 import "./album.css";
 import {
-  BASE_DADOS, carregar, url, type Alagamento, type Chuva, type Historico, type Manifesto, type Pastos,
+  BASE_DADOS, carregar, url, type Alagamento, type Chuva, type Historico, type MapBiomas, type Manifesto, type Pastos,
   type Perimetro, type Vigor,
 } from "./dados";
 import { Quadro } from "./componentes/quadro";
 import { legendaVigor } from "./componentes/legendaVigor";
+import { resumoAno, seriesUsoSolo } from "./componentes/usoSolo";
 import { Chart } from "./graficos";
 import { MESES, classeVigor, dataPorExtenso, el, maiuscula, mesCurto, mesPorExtenso, num } from "./util";
 
@@ -49,6 +50,7 @@ async function montar() {
     carregar<Vigor>("vigor.json"), carregar<Pastos>("pastos.json"), carregar<Alagamento>("alagamento.json"),
     carregar<Chuva>("chuva.json"),
   ]);
+  const mb = await carregar<MapBiomas>("mapbiomas.json").catch(() => ({ situacao: "aguardando" }) as MapBiomas);
   raiz.innerHTML = "";
   document.title = `Álbum — ${man.titulo}`;
   const f = man.fazenda;
@@ -94,6 +96,26 @@ async function montar() {
       el("h2", {}, `${d} a ${fim}`)), grade,
       el("p", { class: "pequeno" }, `${hist.fonte}. Uma imagem por ano, mosaico de junho a agosto, cores reais com o mesmo ajuste em todos os anos. Norte para cima.`));
     rodape(fl, man, `De ${d} a ${fim}`);
+  }
+
+  // ---------- 2b. Uso da terra (MapBiomas) ----------
+  if (mb.situacao === "ok" && mb.cobertura) {
+    const { anos: anosUso, series } = seriesUsoSolo(mb);
+    const canvas = el("canvas");
+    const primeiro = anosUso[0], ultimo = anosUso[anosUso.length - 1];
+    const fl = folha(el("div", {}, el("p", { class: "sobre" }, "A fazenda de 1985 até hoje"), el("h2", {}, "Como o uso da terra mudou")),
+      el("p", {}, `Em ${primeiro}: ${resumoAno(mb, primeiro, 4)}. Em ${ultimo}: ${resumoAno(mb, ultimo, 4)}.`),
+      el("div", { class: "grafico-album", style: "height:170mm" }, canvas),
+      el("p", { class: "pequeno" }, `Fonte: ${mb.colecao ?? "MapBiomas"}, mapas anuais de 30 m; cores oficiais do MapBiomas.`));
+    rodape(fl, man, "Uso da terra");
+    new Chart(canvas, {
+      type: "bar",
+      data: { labels: anosUso, datasets: series.map((s) => ({ label: s.nome, data: s.areas, backgroundColor: s.cor, borderColor: "#fbf8f1", borderWidth: 1 })) },
+      options: {
+        plugins: { legend: { position: "bottom", labels: { font: { size: 17 } } } },
+        scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, title: { display: true, text: "hectares" } } },
+      },
+    });
   }
 
   // ---------- 3. O ano da fazenda ----------

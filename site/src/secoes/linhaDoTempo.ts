@@ -1,12 +1,16 @@
 // Seção 1 — A fazenda de 1985 até hoje (Landsat, uma imagem por ano, junho a agosto).
-import { carregar, preCarregarImagem, url, type AnoHistorico, type Historico, type Manifesto, type Perimetro } from "../dados";
+import { carregar, preCarregarImagem, url, type AnoHistorico, type Historico, type MapBiomas, type Manifesto, type Perimetro } from "../dados";
 import { Quadro } from "../componentes/quadro";
+import { resumoAno, seriesUsoSolo } from "../componentes/usoSolo";
 import type { ChartDataset } from "chart.js";
 import { CORES, Chart, linhaGuia } from "../graficos";
 import { ICONES, dataPorExtenso, el, num } from "../util";
 
 export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Perimetro) {
-  const hist = await carregar<Historico>("historico.json");
+  const [hist, mb] = await Promise.all([
+    carregar<Historico>("historico.json"),
+    carregar<MapBiomas>("mapbiomas.json").catch(() => ({ situacao: "aguardando" }) as MapBiomas),
+  ]);
   const anos = hist.anos;
   const comImagem = anos.filter((a) => a.imagem);
   if (!comImagem.length) {
@@ -18,6 +22,7 @@ export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Peri
   // ---------- Visor principal ----------
   const q = new Quadro(man, perimetro, { escala: true, rotulo: "Imagem de satélite da fazenda no ano escolhido" });
   const info = el("p", { class: "dado-grande", "aria-live": "polite" });
+  const usoAno = el("p", {});
   const botaoPlay = el("button", { class: "botao principal", type: "button", "aria-label": "Tocar a sequência de anos" });
   const anterior = el("button", { class: "botao", type: "button", "aria-label": "Ano anterior", html: ICONES.anterior });
   const proximo = el("button", { class: "botao", type: "button", "aria-label": "Próximo ano", html: ICONES.proximo });
@@ -27,7 +32,7 @@ export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Peri
   });
   const controles = el("div", { class: "controles" }, botaoPlay, anterior, barra, proximo);
 
-  const coluna = el("div", {}, controles, info,
+  const coluna = el("div", {}, controles, info, usoAno,
     el("p", { class: "nota" },
       "As cores são as de verdade (como o olho veria), com o mesmo ajuste de brilho em todos os anos, para a comparação ser justa. "
       + "Antes de 2013 as imagens vêm de satélites mais antigos e são um pouco menos nítidas (cada ponto tem 30 m)."));
@@ -41,7 +46,16 @@ export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Peri
     q.definirSelo(String(a.ano), (a.sensores ?? []).join(" e "));
     info.innerHTML = "";
     info.append(el("strong", {}, String(a.ano)), ` · ${descreverAno(a)}`);
+    usoAno.textContent = "";
+    if (mb.situacao === "ok" && mb.cobertura) {
+      const anosMb = Object.keys(mb.cobertura).sort();
+      const ultimoMb = anosMb[anosMb.length - 1];
+      const uso = resumoAno(mb, String(a.ano));
+      if (uso) usoAno.textContent = `Segundo o MapBiomas, em ${a.ano} a fazenda tinha ${uso}.`;
+      else if (ultimoMb && a.ano > Number(ultimoMb)) usoAno.textContent = `O MapBiomas ainda não tem ${a.ano}; em ${ultimoMb} (último ano disponível) a fazenda tinha ${resumoAno(mb, ultimoMb)}.`;
+    }
     marcarAnoNoGrafico(a.ano);
+    marcarAnoNoUso(a.ano);
   }
 
   let timer: number | undefined;
@@ -111,6 +125,51 @@ export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Peri
     ds.pointRadius = comNdvi.map((a) => (a.ano === ano ? 8 : 3));
     ds.pointBackgroundColor = comNdvi.map((a) => (a.ano === ano ? CORES.destaque : CORES.verde));
     grafico.update("none");
+  }
+
+  // ---------- Uso da terra (MapBiomas) ----------
+  let marcarAnoNoUso = (_ano: number) => {};
+  if (mb.situacao === "ok" && mb.cobertura) {
+    const { anos: anosUso, series } = seriesUsoSolo(mb);
+    const canvasUso = el("canvas", { role: "img", "aria-label": "Gráfico de barras empilhadas com a área de cada uso da terra na fazenda, ano a ano, segundo o MapBiomas" });
+    const tabela = el("table", { class: "tabela" },
+      el("thead", {}, el("tr", {}, el("th", {}, "Ano"), ...series.map((s) => el("th", {}, s.nome)))),
+      el("tbody", {}, ...anosUso.map((a, i) => el("tr", {}, el("td", {}, a), ...series.map((s) => el("td", {}, `${num(s.areas[i], 0)} ha`))))));
+    secao.append(el("div", { class: "cartao", style: "margin-top:2rem" },
+      el("h3", {}, "Como o uso da terra mudou"),
+      el("p", { class: "nota" }, "Área de cada uso dentro da fazenda, ano a ano. Toque numa barra para ver a imagem daquele ano."),
+      el("div", { class: "grafico alto" }, canvasUso),
+      el("p", { class: "fonte" }, `Fonte: ${mb.colecao ?? "MapBiomas"} (mapas anuais de 30 m, cores oficiais do MapBiomas).`),
+      el("details", {}, el("summary", {}, "Ver a tabela com os números"), el("div", { class: "rolagem" }, tabela))));
+    const graficoUso = new Chart(canvasUso, {
+      type: "bar",
+      data: {
+        labels: anosUso,
+        datasets: series.map((s) => ({ label: s.nome, data: s.areas, backgroundColor: s.cor, borderColor: "#1b1e17", borderWidth: 1, borderSkipped: false })),
+      },
+      options: {
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${num(c.parsed.y, 0)} ha` } },
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 12 } },
+          y: { stacked: true, title: { display: true, text: "hectares" }, max: Math.ceil(man.fazenda.area_ha / 50) * 50 },
+        },
+        onClick: (_e, els) => {
+          if (!els.length) return;
+          const ano = Number(anosUso[els[0].index]);
+          const i = comImagem.findIndex((a) => a.ano === ano);
+          if (i >= 0) { parar(); mostrar(i); q.raiz.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        },
+      },
+    });
+    marcarAnoNoUso = (ano: number) => {
+      const i = anosUso.indexOf(String(ano));
+      graficoUso.setActiveElements(i >= 0 ? series.map((_, d) => ({ datasetIndex: d, index: i })) : []);
+      graficoUso.update("none");
+    };
   }
 
   // ---------- Antes × depois ----------

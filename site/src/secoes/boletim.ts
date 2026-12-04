@@ -224,19 +224,27 @@ export async function montar(secao: HTMLElement, man: Manifesto, perimetro: Peri
       return caixa;
     }
     const porPasto = mb.vigor_por_pasto?.[p.nome];
-    const anos = Object.keys(mb.vigor).sort();
-    const linhas = anos.slice(-12).map((a) => {
-      let classe = porPasto?.[a];
-      if (!classe) {
+    const anos = Object.keys(mb.vigor).sort().reverse();
+    const nomeClasse = (k: string) => (k === "medio" ? "médio" : k);
+    if (porPasto) {
+      // pasto cadastrado: classe predominante do pasto em cada ano
+      const linhas = anos.filter((a) => porPasto[a]).map((a) => el("tr", {}, el("td", {}, a), el("td", {}, maiuscula(nomeClasse(porPasto[a])))));
+      caixa.append(el("div", { class: "rolagem" }, el("table", { class: "tabela" },
+        el("thead", {}, el("tr", {}, el("th", {}, "Ano"), el("th", {}, "Vigor predominante"))), el("tbody", {}, ...linhas))));
+    } else {
+      // fazenda inteira: área de pastagem em cada classe de vigor
+      caixa.append(el("p", { class: "nota" }, "Área de pastagem da fazenda em cada classe de vigor do MapBiomas (a classe com mais área está em negrito)."));
+      const linhas = anos.map((a) => {
         const v = mb.vigor![a];
-        const pares: [string, number][] = [["baixo", v.baixo ?? 0], ["médio", v.medio ?? 0], ["alto", v.alto ?? 0]];
-        classe = pares.sort((x, y) => y[1] - x[1])[0][0];
-      }
-      return el("tr", {}, el("td", {}, a), el("td", {}, maiuscula(classe)));
-    });
-    caixa.append(el("div", { class: "rolagem" }, el("table", { class: "tabela" },
-      el("thead", {}, el("tr", {}, el("th", {}, "Ano"), el("th", {}, "Vigor predominante"))), el("tbody", {}, ...linhas))),
-    el("p", { class: "fonte" }, `Fonte: ${mb.colecao ?? "MapBiomas"}.`));
+        const valores = [v.baixo ?? 0, v.medio ?? 0, v.alto ?? 0];
+        const maior = valores.indexOf(Math.max(...valores));
+        return el("tr", {}, el("td", {}, a), ...valores.map((x, i) => el("td", {}, i === maior ? el("strong", {}, `${num(x, 0)} ha`) : `${num(x, 0)} ha`)));
+      });
+      caixa.append(el("div", { class: "rolagem", style: "max-height:22rem;overflow-y:auto" }, el("table", { class: "tabela" },
+        el("thead", {}, el("tr", {}, el("th", {}, "Ano"), el("th", {}, "Baixo"), el("th", {}, "Médio"), el("th", {}, "Alto"))),
+        el("tbody", {}, ...linhas))));
+    }
+    caixa.append(el("p", { class: "fonte" }, `Fonte: ${mb.colecao ?? "MapBiomas"} (vigor das pastagens, uma classificação por ano).`));
     return caixa;
   }
 
