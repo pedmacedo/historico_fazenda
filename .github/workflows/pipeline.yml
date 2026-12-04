@@ -1,0 +1,66 @@
+# Atualização automática (Fase 6): todo mês roda o pipeline, guarda só as saídas leves do site
+# (site/public/dados) e publica o site de novo. Também pode ser disparado à mão.
+name: Atualizar dados
+
+on:
+  schedule:
+    - cron: "0 9 6 * *"   # dia 6 de cada mês, 6h de Brasília
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Refazer a partir do mês (AAAA-MM). Vazio = só o que falta."
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  dados:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Restaurar o cache do pipeline
+        uses: actions/cache@v4
+        with:
+          path: dados/cache
+          key: cache-pipeline-${{ github.run_id }}
+          restore-keys: cache-pipeline-
+      - name: Testes
+        run: python -m pytest -q tests
+      - name: Rodar o pipeline
+        env:
+          DESDE: ${{ github.event.inputs.desde }}
+        run: |
+          ARGS=""
+          if [ -n "$DESDE" ]; then ARGS="--desde $DESDE"; fi
+          for etapa in perimetro sentinel2 estatisticas_pastos landsat_historico relevo alagamento mapbiomas chuva exportar_site; do
+            python -m pipeline.executar --etapa $etapa $ARGS
+          done
+      - name: Guardar as saídas leves
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/dados dados/entrada/perimetro.geojson
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+          else
+            git commit -m "Atualização mensal dos dados ($(date +%Y-%m))"
+            git push
+          fi
+
+  publicar:
+    needs: dados
+    uses: ./.github/workflows/deploy.yml
