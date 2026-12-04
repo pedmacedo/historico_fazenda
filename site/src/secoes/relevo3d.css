@@ -1,0 +1,251 @@
+/* Seção "Relevo em 3D" — tema escuro, letras grandes, alvos de toque grandes. */
+
+.relevo {
+  color: #f3efe6;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Área do 3D. A altura pode ser trocada de fora com --relevo-altura (ex.: no álbum). */
+.relevo-palco {
+  position: relative;
+  width: 100%;
+  height: var(--relevo-altura, min(70vh, 900px));
+  min-height: 16rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #262b22 0%, #181b14 55%, #12140f 100%);
+  border: 1px solid #2c3027;
+}
+
+@supports (height: 1svh) {
+  .relevo-palco {
+    height: var(--relevo-altura, min(70svh, 900px));
+  }
+}
+
+/* No modo interativo, os controles de órbita desligam a rolagem por toque sobre o 3D. */
+.relevo-tela {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.relevo-aviso {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 1.1em;
+  line-height: 1.4;
+  color: #f3efe6;
+}
+
+.relevo-aviso-erro {
+  color: #ffd21f;
+}
+
+/* Sem WebGL: mensagem em cima e a imagem plana embaixo. */
+.relevo-palco-plano {
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.relevo-palco-plano .relevo-aviso {
+  position: static;
+}
+
+.relevo-imagem-plana {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+/* Dica + botão "Voltar à vista inicial" */
+.relevo-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.relevo-dica {
+  margin: 0;
+  flex: 1 1 18rem;
+  color: #b9b3a5;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+.relevo-botao {
+  font: inherit;
+  font-weight: 700;
+  min-height: 3rem;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: #ffd21f;
+  color: #12140f;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.relevo-botao:hover {
+  background: #ffe066;
+}
+
+.relevo-botao:focus-visible {
+  outline: 3px solid #f3efe6;
+  outline-offset: 3px;
+}
+
+/* Controle do exagero */
+.relevo-exagero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 50rem; /* na TV o controle não precisa ocupar a tela toda */
+}
+
+.relevo-rotulo {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.relevo-valor {
+  color: #ffd21f;
+}
+
+.relevo-deslizante {
+  --relevo-preenchimento: 33%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3.2rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.relevo-deslizante:focus {
+  outline: none;
+}
+
+.relevo-deslizante:focus-visible {
+  outline: 3px solid #ffd21f;
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+.relevo-deslizante::-webkit-slider-runnable-track {
+  height: 0.7rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(
+    to right,
+    #ffd21f var(--relevo-preenchimento),
+    #55584c var(--relevo-preenchimento)
+  );
+}
+
+.relevo-deslizante::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-top: -0.85rem; /* (0,7rem - 2,4rem) / 2 */
+  border-radius: 50%;
+  background: #ffd21f;
+  border: 0.25rem solid #12140f;
+  box-shadow: 0 0 0 2px #ffd21f;
+}
+
+.relevo-deslizante::-moz-range-track {
+  height: 0.7rem;
+  border-radius: 0.35rem;
+  background: #55584c;
+}
+
+.relevo-deslizante::-moz-range-progress {
+  height: 0.7rem;
+  border-radius: 0.35rem;
+  background: #ffd21f;
+}
+
+.relevo-deslizante::-moz-range-thumb {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: #ffd21f;
+  border: 0.25rem solid #12140f;
+  box-shadow: 0 0 0 2px #ffd21f;
+  box-sizing: border-box;
+}
+
+.relevo-escala {
+  display: flex;
+  justify-content: space-between;
+  color: #b9b3a5;
+  font-size: 0.85em;
+}
+
+.relevo-explicacao {
+  margin: 0.4rem 0 0;
+  line-height: 1.45;
+  max-width: 65ch;
+}
+
+/* Alturas, nota e fontes */
+.relevo-informacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.relevo-estatico .relevo-informacoes {
+  gap: 0.5rem;
+}
+
+.relevo-alturas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  font-size: 1.1em;
+}
+
+.relevo-nota {
+  margin: 0;
+  color: #b9b3a5;
+  font-size: 0.95em;
+  line-height: 1.45;
+  max-width: 65ch;
+}
+
+.relevo-fontes {
+  margin: 0;
+  color: #b9b3a5;
+  font-size: 0.85em;
+}
+
+@media (max-width: 40rem) {
+  .relevo-botao {
+    width: 100%;
+  }
+
+  .relevo-alturas {
+    flex-direction: column;
+  }
+}
